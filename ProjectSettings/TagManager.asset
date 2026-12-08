@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Interact
+  - GameManager
+  - Inventory
+  - Enemy
   layers:
   - Default
   - TransparentFX

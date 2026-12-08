@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.AI;
+
+// Tästä scirptistä tuli käytännössä meiän playercontroller.
 
 public class InputManager : MonoBehaviour
 {
@@ -8,15 +11,18 @@ public class InputManager : MonoBehaviour
     private InputAction _moveAction;
     private InputAction _interactAction;
     [SerializeField] private PlayerController _playerController;
+    [SerializeField] private Enemy _enemyController;
+    private Controls controls;
+    [SerializeField] private NavMeshAgent _enemy;
 
     private void Awake()
     {
+        controls = new Controls();
         _playerInput = GetComponent<PlayerInput>();
         _moveAction = _playerInput.actions.FindAction("Move", false);
         _interactAction = _playerInput.actions.FindAction("Interact", false);
         // _moveAction = _playerInput.actions["Move"];
         // _interactAction = _playerInput.actions["Interact"];
-
         
 
     }
@@ -30,16 +36,27 @@ public class InputManager : MonoBehaviour
             _interactAction.performed += OnInteractPerformed;
             Debug.Log("Interact callback subscribed.");
         }
+        controls.Player.Slow.performed += OnSlow;
+        controls.Player.Enable();
+
     }
 
         private void OnDisable()
     {
         _interactAction.performed -= OnInteractPerformed;
+        controls.Player.Slow.performed -= OnSlow;
+        controls.Player.Disable();
     }
 
     private void Update()
     {
         Movement = _moveAction.ReadValue<Vector2>();
+    }
+
+    public void OnSlow(InputAction.CallbackContext context)
+    {
+        Debug.Log("Slow action performed!");
+        _playerController.Slow(); // Call the Slow method on the Enemy script
     }
 
 
