@@ -40,6 +40,7 @@ public class Puzzle1 : MonoBehaviour
             Destroy(_gate.gameObject);
             _gameManager._completedPuzzles++;
             _playerController.OnInteract -= CheckPuzzleCompletion;
+            _gameManager.CheckThresholds();
         }
     }
 

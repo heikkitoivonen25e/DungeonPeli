@@ -10,8 +10,8 @@ public class RoomManager : MonoBehaviour
     {
         new Vector2Int(16, 10),
         new Vector2Int(0, 20),
-        new Vector2Int(0, 1),
-        new Vector2Int(1, 1)
+        // new Vector2Int(0, 1),
+        // new Vector2Int(1, 1)
     };
 
     void OnEnable()
@@ -21,7 +21,7 @@ public class RoomManager : MonoBehaviour
 
     void Start()
     {
-        GenerateDungeon();
+        // GenerateDungeon();
     }
 
     

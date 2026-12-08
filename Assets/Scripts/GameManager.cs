@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject _player;
     [Header("Resetoitavat asiat")]
     [SerializeField] private GameObject[] _resettableObjects;
+    public Threshold _threshold1;
+    public Threshold _threshold2;
     private GameManager Instance;
     public Action onReset;
 
@@ -59,5 +61,12 @@ public class GameManager : MonoBehaviour
                 Debug.LogWarning("Unknown puzzle number: " + puzzleNumber);
                 break;
         }
+    }
+
+    public void CheckThresholds()
+    {
+        Debug.Log("Checking thresholds...");
+        _threshold1.CheckThreshold();
+        _threshold2.CheckThreshold();
     }
 }
