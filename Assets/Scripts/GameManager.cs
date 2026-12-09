@@ -16,7 +16,8 @@ public class GameManager : MonoBehaviour
     public int _completedPuzzles = 0;
     [SerializeField] public bool _p1Finished = false;
     [SerializeField] public bool _p2Finished = false;
-
+    [SerializeField] public bool _p3Finished = false;
+    [SerializeField] public bool _p4Finished = false;
 
 
     void Awake()
@@ -57,6 +58,12 @@ public class GameManager : MonoBehaviour
             case 2:
                 _p2Finished = true;
                 break;
+            case 3:
+                _p3Finished = true;
+                break;
+            case 4:
+                _p4Finished = true;
+                break;
             default:
                 Debug.LogWarning("Unknown puzzle number: " + puzzleNumber);
                 break;
@@ -66,7 +73,13 @@ public class GameManager : MonoBehaviour
     public void CheckThresholds()
     {
         Debug.Log("Checking thresholds...");
-        _threshold1.CheckThreshold();
-        _threshold2.CheckThreshold();
+        if ( _threshold1 != null)
+        {
+            _threshold1.CheckThreshold();
+        }
+        if (_threshold2 != null)
+        {
+            _threshold2.CheckThreshold();
+        }
     }
 }

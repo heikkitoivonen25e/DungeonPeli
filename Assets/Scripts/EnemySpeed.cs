@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 public class EnemySpeed : MonoBehaviour
 {
-    [SerializeField] float _startingSpeed = 1f;
+    [SerializeField] public float _startingSpeed = 1f;
     [SerializeField] float _maxSpeed = 8f;
     [SerializeField] float _speedIncreaseRate = 0.1f;
     private NavMeshAgent _agent;

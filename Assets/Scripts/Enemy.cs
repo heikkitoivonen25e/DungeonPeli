@@ -8,11 +8,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameManager _gameManager;
     [SerializeField] public bool _active = true;
     [SerializeField] private Transform _resetPosition;
+    [SerializeField] private EnemySpeed _enemySpeed;
 
     void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
         _agent.updateRotation = false;
+        _enemySpeed = GetComponent<EnemySpeed>();
     }
 
     void OnEnable()
@@ -52,6 +54,7 @@ public class Enemy : MonoBehaviour
         transform.position = _resetPosition.position;
         _active = true;
         _agent.enabled = true;
+        _agent.speed = _enemySpeed._startingSpeed;
     }
 
 
