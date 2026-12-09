@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cf4ada7809e1d945aab72a075c1797c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameVent
+  firePTC: {fileID: 797784518864179116, guid: a2a060732547fe64581bb0cb3c2bdf1d, type: 3}
 --- !u!61 &5611769632975298849
 BoxCollider2D:
   m_ObjectHideFlags: 0

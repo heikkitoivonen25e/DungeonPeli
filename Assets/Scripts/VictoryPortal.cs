@@ -3,6 +3,7 @@ using UnityEngine;
 public class VictoryPortal : MonoBehaviour
 {
     [SerializeField] Rigidbody2D _victoryRoom;
+    [SerializeField] ParticleSystem _activateParticles;
     bool _active = false;
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -29,7 +30,9 @@ public class VictoryPortal : MonoBehaviour
 
     public void Activate()
     {
+        AUDIOMANAGER.Instance.PlayAudio("PortalActivate");
         _active = true;
+        ParticleSystem particles = Instantiate(_activateParticles, transform.position, Quaternion.identity);
         // visuaaliset kamat.
     }
 }
