@@ -25,7 +25,7 @@ public class LootP3 : MonoBehaviour
                     transform.position = _spawnPoint2.position;
                     break;
             }
-        if (_inventory.hasItem1 && _inventory.hasItem2)
+        if (_inventory.hasKey5 && _inventory.hasKey6)
         {
             Destroy(gameObject);
         }
@@ -48,7 +48,7 @@ public class LootP3 : MonoBehaviour
 
     private void PickUpLoot()
     {
-        if (_inventory.hasItem1 == false)
+        if (_inventory.hasKey5 == false)
         {
             _inventory.AddKey(5);
             _playerController.OnInteract -= PickUpLoot;
@@ -56,7 +56,7 @@ public class LootP3 : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        else if (_inventory.hasItem2 == false)
+        else if (_inventory.hasKey6 == false)
         {
             _inventory.AddKey(6);
             _playerController.OnInteract -= PickUpLoot;

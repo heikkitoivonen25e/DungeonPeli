@@ -49,7 +49,7 @@ public class Switch : MonoBehaviour
 
     private void PickUpLoot()
     {
-        if (!inventory.hasItem1 || !inventory.hasItem2)
+        if (!inventory.hasKey5 || !inventory.hasKey6)
         {
             Debug.Log("Cannot activate switch without both items.");
             return;

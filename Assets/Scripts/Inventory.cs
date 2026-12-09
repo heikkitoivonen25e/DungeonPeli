@@ -36,25 +36,6 @@ public class Inventory : MonoBehaviour
                 Key1.enabled = true;
                 break;
             case 2:
-                // Add logic for key 2
-                break;
-            case 3:
-                // Add logic for key 3
-                break;
-            case 4:
-                // Add logic for key 4
-                break;
-            case 5:
-                hasItem1 = true;
-                break;
-            case 6:
-                hasItem2 = true;
-                break;
-            default:
-                Debug.LogWarning("Invalid key number: " + keyNumber);
-                break;
-            // Add more cases for additional keys if needed
-            case 2:
                 hasKey2 = true;
                 Key2.enabled = true;
                 break;
