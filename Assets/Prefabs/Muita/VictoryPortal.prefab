@@ -121,6 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VictoryPortal
   _victoryRoom: {fileID: 0}
+  _activateParticles: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
 --- !u!1 &2594200604453779476
 GameObject:
   m_ObjectHideFlags: 0

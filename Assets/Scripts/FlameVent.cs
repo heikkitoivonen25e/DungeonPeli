@@ -3,6 +3,8 @@ using UnityEngine;
 public class FlameVent : MonoBehaviour
 {
     PlayerController _playerController;
+    [SerializeField] ParticleSystem firePTC;
+    ParticleSystem fireInstance;
     bool _isActive = false;
 
     void Awake()
@@ -17,11 +19,15 @@ public class FlameVent : MonoBehaviour
 
     async Awaitable ActivateFlameVent()
     {
+        Vector3 spawnPosition = transform.position;
+        spawnPosition.z = transform.position.z + 0.1f;
+
+
         _isActive = true;
+        ParticleSystem fireInstance = Instantiate(firePTC, spawnPosition, Quaternion.identity);
         // Debug.Log("Flame vent activated.");
         await Awaitable.WaitForSecondsAsync(2.0f); // Duration for which the flame vent is active.
         await DeactivateFlameVent();
-        // Add logic to activate the flame vent, such as enabling particle effects or damaging the player.
     }
 
     async Awaitable DeactivateFlameVent()
