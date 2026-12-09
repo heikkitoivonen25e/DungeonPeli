@@ -4,7 +4,7 @@ using UnityEngine.AI;
 
 public class PlayerController : MonoBehaviour
 {
-
+    public float SlowResource => _slowResource;
     public Action OnInteract;
     [SerializeField] private NavMeshAgent _agent;
     [SerializeField] private float _slowResource;

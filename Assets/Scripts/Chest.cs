@@ -33,7 +33,7 @@ public class Chest : MonoBehaviour
 
     public void PickUp()
     {
-        _inventory.AddKey(_puzzleNumber);
+       _inventory.AddKey(_puzzleNumber);
         _playerController.OnInteract -= PickUp;
         Destroy(gameObject);
         _gameManager.FinishPuzzle(_puzzleNumber);
