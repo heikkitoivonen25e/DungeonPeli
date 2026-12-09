@@ -1,13 +1,13 @@
 fileFormatVersion: 2
-guid: 794507db2c6e1fa4ea77d4fd49af65ca
+guid: 341446b6f597ca342a32b88f6661a20a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -491452753206999169
-    second: "VarasK\xE4velyoikea 1_0"
+      213: -40439811969102111
+    second: VarasIdleoikea_0
   - first:
-      213: -6273971258907305601
-    second: "VarasK\xE4velyoikea 1_1"
+      213: 3295065806102191233
+    second: VarasIdleoikea_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -78,7 +78,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -116,12 +116,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "VarasK\xE4velyoikea 1_0"
+      name: VarasIdleoikea_0
       rect:
         serializedVersion: 2
-        x: 14
+        x: 16
         y: 0
-        width: 40
+        width: 38
         height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -131,19 +131,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f77853523520e29f0800000000000000
-      internalID: -491452753206999169
+      spriteID: 1ee4ccc8434507ff0800000000000000
+      internalID: -40439811969102111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "VarasK\xE4velyoikea 1_1"
+      name: VarasIdleoikea_1
       rect:
         serializedVersion: 2
-        x: 77
+        x: 80
         y: 0
-        width: 41
+        width: 38
         height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -153,8 +153,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f79d1d581606ee8a0800000000000000
-      internalID: -6273971258907305601
+      spriteID: 18cd14484ec6abd20800000000000000
+      internalID: 3295065806102191233
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e160ba4444170b14eac4dc7dcd851874
+    spriteID: 96d0bc2aab47fd540b0455ea26a14624
     internalID: 0
     vertices: []
     indices: 
@@ -175,8 +175,8 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      "VarasK\xE4velyoikea 1_0": -491452753206999169
-      "VarasK\xE4velyoikea 1_1": -6273971258907305601
+      VarasIdleoikea_0: -40439811969102111
+      VarasIdleoikea_1: 3295065806102191233
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
