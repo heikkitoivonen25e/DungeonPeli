@@ -1,14 +1,26 @@
 using UnityEngine;
 using System;
+using UnityEngine.AI;
 
 public class PlayerController : MonoBehaviour
 {
 
     public Action OnInteract;
+    [SerializeField] private NavMeshAgent _agent;
+    [SerializeField] private float _slowResource;
+    [SerializeField] private float _maxSlowResource = 3;
+    [SerializeField] private Enemy _enemyController;
+    [SerializeField] private GameManager _gameManager;
+    [SerializeField] private Transform _resetPosition;
 
-    private void Awake()
+    void OnEnable()
     {
-        
+        _gameManager.onReset += Die;
+    }
+
+    private void Start()
+    {
+        _slowResource = _maxSlowResource;
     }
 
     public void Interact()
@@ -17,6 +29,29 @@ public class PlayerController : MonoBehaviour
         OnInteract?.Invoke();
     }
 
+    public async Awaitable Slow() //hidastaa bossin kokonaan hetkeks, sitten jaktaa hitaasti.
+    {
+        if (_slowResource <= 0)
+        {
+            Debug.Log("Not enough slow resource!");
+            return;
+        }
+        _enemyController._active = false;
+        _slowResource -= 1;
+        _agent.speed = 0f;
+        await Awaitable.WaitForSecondsAsync(3f);
+        _enemyController._active = true;
+        _agent.speed = 2f;
+    }
 
+    public void IncreaseSlowResource(float amount)
+    {
+        _maxSlowResource += amount;
+    }
 
+    void Die()
+    {
+        Debug.Log("Player died!");
+        transform.position = _resetPosition.position;
+    }
 }

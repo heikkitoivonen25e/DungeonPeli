@@ -5,11 +5,24 @@ public class Enemy : MonoBehaviour
 {
     NavMeshAgent _agent;
     GameObject _target;
+    [SerializeField] private GameManager _gameManager;
+    [SerializeField] public bool _active = true;
+    [SerializeField] private Transform _resetPosition;
 
     void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
         _agent.updateRotation = false;
+    }
+
+    void OnEnable()
+    {
+        _gameManager.onReset += ResetEnemy;
+    }
+
+    void OnDisable()
+    {
+        _gameManager.onReset -= ResetEnemy;
     }
 
     void Start()
@@ -21,4 +34,27 @@ public class Enemy : MonoBehaviour
     {
         _agent.SetDestination(_target.transform.position);
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player") && _active)
+        {
+            Debug.Log("Player hit!");
+            _gameManager.ResetMap();
+        }
+    }
+
+    void ResetEnemy()
+    {
+        Debug.Log("Resetting enemy...");
+        _active = false;
+        _agent.enabled = false;
+        transform.position = _resetPosition.position;
+        _active = true;
+        _agent.enabled = true;
+    }
+
+
+
+
 }
