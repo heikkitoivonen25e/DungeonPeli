@@ -35,7 +35,6 @@ public class Inventory : MonoBehaviour
                 hasKey1 = true;
                 Key1.enabled = true;
                 break;
-            // Add more cases for additional keys if needed
             case 2:
                 hasKey2 = true;
                 Key2.enabled = true;

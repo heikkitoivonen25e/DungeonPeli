@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Enemy _enemyController;
     [SerializeField] private GameManager _gameManager;
     [SerializeField] private Transform _resetPosition;
+    public bool _isStunned = false;
 
     void OnEnable()
     {
@@ -52,6 +53,14 @@ public class PlayerController : MonoBehaviour
     void Die()
     {
         Debug.Log("Player died!");
+        _slowResource = _maxSlowResource;
         transform.position = _resetPosition.position;
+    }
+
+    public async Awaitable Stun(float duration)
+    {
+        _isStunned = true;
+        await Awaitable.WaitForSecondsAsync(duration);
+        _isStunned = false;
     }
 }
