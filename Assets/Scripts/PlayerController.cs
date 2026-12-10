@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Enemy _enemyController;
     [SerializeField] private GameManager _gameManager;
     [SerializeField] private Transform _resetPosition;
+    [SerializeField] Animator animator;
     public bool _isStunned = false;
 
     void OnEnable()
@@ -37,6 +38,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Not enough slow resource!");
             return;
         }
+        animator.SetTrigger("Slow");
         _enemyController._active = false;
         _slowResource -= 1;
         _agent.speed = 0f;
