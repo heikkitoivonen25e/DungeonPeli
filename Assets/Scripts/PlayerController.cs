@@ -31,22 +31,37 @@ public class PlayerController : MonoBehaviour
         OnInteract?.Invoke();
     }
 
-    public async Awaitable Slow() //hidastaa bossin kokonaan hetkeks, sitten jaktaa hitaasti.
+    public async Awaitable Slow()
     {
+        Debug.Log("SLOW TEST START");
+
+        animator.Play("Slow", 0, 0f);
+
+        await Awaitable.WaitForSecondsAsync(3f);
+
+        Debug.Log("SLOW TEST END");
+
         if (_slowResource <= 0)
         {
             Debug.Log("Not enough slow resource!");
             return;
         }
+
+        Debug.Log("SLOW ANIMATION TRIGGERED!");
         animator.SetTrigger("Slow");
+        Debug.Log("Animator speed: " + animator.speed);
+        Debug.Log("Animator state: " + animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+
         _enemyController._active = false;
         _slowResource -= 1;
         _agent.speed = 0f;
+
         await Awaitable.WaitForSecondsAsync(3f);
+
         _enemyController._active = true;
         _agent.speed = 2f;
+        Debug.Log("Time Scale: " + Time.timeScale);
     }
-
     public void IncreaseSlowResource(float amount)
     {
         _maxSlowResource += amount;

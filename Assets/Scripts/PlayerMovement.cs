@@ -1,15 +1,15 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float _moveSpeed;
+    [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private PlayerController _playerController;
+
     private Vector2 _movement;
+    private Vector2 _lastMovement = Vector2.down;
+
     private Animator animator;
     private Rigidbody2D _rb;
-    
 
     private void Awake()
     {
@@ -17,37 +17,35 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    public void Move(InputAction.CallbackContext context)
-    {
-        animator.SetBool("IsWalking", true);
-        
-        if (context.canceled)
-        {
-            animator.SetBool("IsWalking", false);
-           
-
-        }
-
-        _movement = context.ReadValue<Vector2>();
-        animator.SetFloat("InputX", _movement.x);
-        animator.SetFloat("InputY", _movement.y);
-    }
-
-
     private void Update()
     {
         if (_playerController._isStunned)
         {
             _movement = Vector2.zero;
-            _rb.linearVelocity = Vector2.zero;
-            return;
         }
-        _movement.Set(InputManager.Movement.x, InputManager.Movement.y);
-        _rb.linearVelocity = _movement * _moveSpeed;
-        bool isWalking2 = _movement.magnitude > 0f;
-        animator.SetBool("isWalking2", isWalking2);
+        else
+        {
+            _movement = InputManager.Movement;
+        }
+
+        bool isWalking = _movement.sqrMagnitude > 0.01f;
+
+        animator.SetBool("IsWalking", isWalking);
+
+        if (isWalking)
+        {
+            animator.SetFloat("InputX", _movement.x);
+            animator.SetFloat("InputY", _movement.y);
+
+            _lastMovement = _movement.normalized;
+        }
+
+        animator.SetFloat("LastInputX", _lastMovement.x);
+        animator.SetFloat("LastInputY", _lastMovement.y);
     }
-    
 
-
+    private void FixedUpdate()
+    {
+        _rb.linearVelocity = _movement * _moveSpeed;
+    }
 }
