@@ -19,6 +19,7 @@ public class AUDIOMANAGER : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            PlayAudio("Music");
         }
         else
         {
@@ -59,4 +60,6 @@ public class AUDIOMANAGER : MonoBehaviour
             Destroy(audioObject, sound.clip.length);
         }
     }
+
+    
 }

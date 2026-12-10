@@ -31,7 +31,7 @@ public class EnemyAnimation : MonoBehaviour
             lastDirection = movement;
         }
 
-        animator.SetFloat("LastInputX", lastDirection.x);
-        animator.SetFloat("LastInputY", lastDirection.y);
+        // animator.SetFloat("LastinputX", lastDirection.x);
+        // animator.SetFloat("LastinputY", lastDirection.y);
     }
 }

@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Animator animator;
     private Rigidbody2D _rb;
+    float _nextFootStep;
 
     private void Awake()
     {
@@ -37,6 +38,8 @@ public class PlayerMovement : MonoBehaviour
             animator.SetFloat("InputX", _movement.x);
             animator.SetFloat("InputY", _movement.y);
 
+            HandleWalkingSounds();
+
             _lastMovement = _movement.normalized;
         }
 
@@ -47,5 +50,14 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         _rb.linearVelocity = _movement * _moveSpeed;
+    }
+
+    void HandleWalkingSounds()
+    {
+        if (Time.time >= _nextFootStep)
+        {
+            AUDIOMANAGER.Instance.PlayAudio("Footstep");
+            _nextFootStep = Time.time + 1f;
+        }
     }
 }
