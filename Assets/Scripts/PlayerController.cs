@@ -33,35 +33,33 @@ public class PlayerController : MonoBehaviour
 
     public async Awaitable Slow()
     {
-        Debug.Log("SLOW TEST START");
-
-        animator.Play("Slow", 0, 0f);
-
-        await Awaitable.WaitForSecondsAsync(3f);
-
-        Debug.Log("SLOW TEST END");
-
         if (_slowResource <= 0)
         {
             Debug.Log("Not enough slow resource!");
             return;
         }
 
-        Debug.Log("SLOW ANIMATION TRIGGERED!");
-        animator.SetTrigger("Slow");
-        Debug.Log("Animator speed: " + animator.speed);
-        Debug.Log("Animator state: " + animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+        // Pelaajan Slow-animaatio
+        animator.Play("Slow", 0, 0f);
 
-        _enemyController._active = false;
+        // Vihollisen Slow-animaatio
+        _enemyController.PlaySlowAnimation();
+
+        // Kulutetaan yksi Slow-resurssi
         _slowResource -= 1;
-        _agent.speed = 0f;
 
+        // Hidastetaan vihollinen
+        _enemyController._active = false;
+        _agent.speed = 0.3f;
+
+        // Odotetaan kolme sekuntia
         await Awaitable.WaitForSecondsAsync(3f);
 
+        // Palautetaan vihollisen toiminta
         _enemyController._active = true;
         _agent.speed = 2f;
-        Debug.Log("Time Scale: " + Time.timeScale);
     }
+
     public void IncreaseSlowResource(float amount)
     {
         _maxSlowResource += amount;
