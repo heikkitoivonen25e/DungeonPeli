@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Button
   _playerController: {fileID: 0}
+  _puzzle1: {fileID: 0}
   _isPressed: 0
 --- !u!61 &-4894778496533593440
 BoxCollider2D:
@@ -203,8 +204,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 21
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 0.7622803, g: 0.7735849, b: 0.11530785, a: 1}
+  m_Sprite: {fileID: 2530564911472380330, guid: 1fc877f11af31f841b57b2bf962911cb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
