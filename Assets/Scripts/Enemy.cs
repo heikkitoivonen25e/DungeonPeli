@@ -9,11 +9,15 @@ public class Enemy : MonoBehaviour
     [SerializeField] public bool _active = true;
     [SerializeField] private Transform _resetPosition;
     [SerializeField] private EnemySpeed _enemySpeed;
+    [SerializeField] private Animator animator;
 
     void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
+
         _agent.updateRotation = false;
+        _agent.updateUpAxis = false;
+
         _enemySpeed = GetComponent<EnemySpeed>();
     }
 
@@ -30,6 +34,11 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         _target = GameObject.FindGameObjectWithTag("Player");
+    }
+
+    public void PlaySlowAnimation()
+    {
+        animator.SetTrigger("Slow");
     }
 
     void Update()
