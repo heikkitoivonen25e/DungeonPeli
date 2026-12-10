@@ -22,7 +22,7 @@ public class FlameVent : MonoBehaviour
         Vector3 spawnPosition = transform.position;
         spawnPosition.z = transform.position.z + 0.1f;
 
-
+        AUDIOMANAGER.Instance.PlayAudio("Flame");
         _isActive = true;
         ParticleSystem fireInstance = Instantiate(firePTC, spawnPosition, Quaternion.identity);
         // Debug.Log("Flame vent activated.");

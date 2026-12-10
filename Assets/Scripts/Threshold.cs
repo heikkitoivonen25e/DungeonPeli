@@ -18,6 +18,7 @@ public class Threshold : MonoBehaviour
         {
             Debug.Log("Threshold met!");
             Destroy(gameObject);
+            AUDIOMANAGER.Instance.PlayAudio("LargeGateOpen");
         }
         else
         {

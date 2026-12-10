@@ -9,6 +9,7 @@ public class Plate : MonoBehaviour
     {
         if (collision.CompareTag("Player") || collision.CompareTag("Enemy"))
         {
+            AUDIOMANAGER.Instance.PlayAudio("PressurePlate");
             Debug.Log("Plate pressed");
             _isPressed = true;
             _puzzle2.CheckPuzzleCompletion();
@@ -19,6 +20,7 @@ public class Plate : MonoBehaviour
     {
         if (collision.CompareTag("Player") || collision.CompareTag("Enemy"))
         {
+            AUDIOMANAGER.Instance.PlayAudio("PressurePlate");
             Debug.Log("Plate released");
             await Awaitable.WaitForSecondsAsync(0.75f); // grace period.
             _isPressed = false;

@@ -33,6 +33,7 @@ public class Statue : MonoBehaviour
 
     void RotateStatue()
     {
+        AUDIOMANAGER.Instance.PlayAudio("StatueTurn");
         _currentPosition = (_currentPosition + 1) % 4; // Assuming 4 possible positions (0, 1, 2, 3)
         isInCorrectPosition = (_currentPosition == _correctPosition);
         transform.rotation = Quaternion.Euler(0, 0, _currentPosition * 90); // Rotate the statue visually

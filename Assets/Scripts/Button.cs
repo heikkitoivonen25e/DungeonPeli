@@ -34,6 +34,7 @@ public class Button : MonoBehaviour
     }
     private void PressButton()
     {
+        AUDIOMANAGER.Instance.PlayAudio("ButtonPress");
         _isPressed = true;
         _playerController.OnInteract -= PressButton;
         _puzzle1.CheckPuzzleCompletion();

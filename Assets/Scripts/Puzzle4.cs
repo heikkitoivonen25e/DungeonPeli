@@ -28,6 +28,7 @@ public class Puzzle4 : MonoBehaviour
         {
             Debug.Log("Puzzle 4 completed!");
             Destroy(_gateCluster);
+            AUDIOMANAGER.Instance.PlayAudio("GateOpen");
             _gameManager._completedPuzzles++;
             _gameManager.CheckThresholds();
         }

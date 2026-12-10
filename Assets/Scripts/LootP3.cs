@@ -50,6 +50,7 @@ public class LootP3 : MonoBehaviour
     {
         if (_inventory.hasKey5 == false)
         {
+            AUDIOMANAGER.Instance.PlayAudio("PickUp");
             _inventory.AddKey(5);
             _playerController.OnInteract -= PickUpLoot;
             Debug.Log("Picked up item 1");
@@ -58,6 +59,7 @@ public class LootP3 : MonoBehaviour
         }
         else if (_inventory.hasKey6 == false)
         {
+            AUDIOMANAGER.Instance.PlayAudio("PickUp");
             _inventory.AddKey(6);
             _playerController.OnInteract -= PickUpLoot;
             Debug.Log("Picked up item 2");

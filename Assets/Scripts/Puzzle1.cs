@@ -38,6 +38,7 @@ public class Puzzle1 : MonoBehaviour
             Debug.Log("Puzzle completed!");
             // _gate.gameObject.SetActive(false);
             Destroy(_gate.gameObject);
+            AUDIOMANAGER.Instance.PlayAudio("GateOpen");
             _gameManager._completedPuzzles++;
             _playerController.OnInteract -= CheckPuzzleCompletion;
             _gameManager.CheckThresholds();
