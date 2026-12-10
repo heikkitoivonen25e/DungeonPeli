@@ -33,6 +33,7 @@ public class Chest : MonoBehaviour
 
     public void PickUp()
     {
+        AUDIOMANAGER.Instance.PlayAudio("ChestOpen");
        _inventory.AddKey(_puzzleNumber);
         _playerController.OnInteract -= PickUp;
         Destroy(gameObject);

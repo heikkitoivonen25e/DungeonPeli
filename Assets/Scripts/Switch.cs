@@ -59,6 +59,7 @@ public class Switch : MonoBehaviour
         _gameManager._completedPuzzles++;
         Debug.Log("Switch activated!");
         _playerController.OnInteract -= PickUpLoot;
+        AUDIOMANAGER.Instance.PlayAudio("MagicWoosh");
         Destroy(gameObject);
     }
 

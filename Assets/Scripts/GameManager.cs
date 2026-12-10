@@ -45,6 +45,9 @@ public class GameManager : MonoBehaviour
         // koodi myöhemmin.
         // 
         onReset?.Invoke();
+        AUDIOMANAGER.Instance.PlayAudio("MapReset");
+        AUDIOMANAGER.Instance.PlayAudio("PlayerDeath");
+        AUDIOMANAGER.Instance.PlayAudio("EnemyAttack");
     }
 
     public void FinishPuzzle(int puzzleNumber)
